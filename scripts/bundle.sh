@@ -6,7 +6,7 @@ set -euo pipefail
 APP_NAME="Antigravity Usage"
 BUNDLE_ID="dev.elwen.antigravity-usage"
 EXECUTABLE="AntigravityUsage"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.0}"
 MIN_MACOS="26.0"
 DEVELOPMENT_LANGUAGE="en"
 STRING_CATALOG="Localization/Localizable.xcstrings"

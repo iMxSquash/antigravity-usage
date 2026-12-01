@@ -42,7 +42,7 @@ struct MenuBarSettingsView: View {
                 Toggle("Show used instead of remaining", isOn: $settings.showsUsedPercent)
                 Toggle("Show elapsed time on the ring", isOn: $settings.showsTimeMarkerInMenuBar)
             } footer: {
-                Text("The menu bar follows the most constrained of the chosen limits. The tick on the ring shows how much of that limit's window has elapsed.")
+                Text("The menu bar follows the chosen limit only, even while it is paused, or the one with the least quota left with Most constrained. The tick on the ring shows how much of that limit's window has elapsed.")
             }
 
             Section {

@@ -77,18 +77,26 @@ struct HeadlineBucketTests {
         #expect(report().headlineBucket(groupName: nil, window: .fiveHour)?.id == "gemini-5h")
     }
 
-    @Test("follows the chosen window in the chosen group")
-    func chosenGroupAndWindow() {
-        #expect(report().headlineBucket(groupName: "Gemini", window: .weekly)?.id == "gemini-weekly")
-    }
-
     @Test("falls back to all groups when the chosen group is missing")
     func missingGroup() {
         #expect(report().headlineBucket(groupName: "Removed", window: .weekly)?.id == "claude-weekly")
     }
 
-    @Test("falls back to the group's other windows when the chosen window is paused")
+    @Test("follows each chosen window of the chosen group, and the lowest of both by default")
+    func eachWindowOfChosenGroup() {
+        #expect(report().headlineBucket(groupName: "Gemini", window: .fiveHour)?.id == "gemini-5h")
+        #expect(report().headlineBucket(groupName: "Gemini", window: .weekly)?.id == "gemini-weekly")
+        #expect(report().headlineBucket(groupName: "Gemini", window: nil)?.id == "gemini-5h")
+    }
+
+    @Test("never switches to another window when the chosen one is paused")
     func pausedWindow() {
-        #expect(report().headlineBucket(groupName: "Claude", window: .fiveHour)?.id == "claude-weekly")
+        #expect(report().headlineBucket(groupName: "Claude", window: .fiveHour) == nil)
+        #expect(report().headlineBucket(groupName: "Claude", window: .weekly)?.id == "claude-weekly")
+    }
+
+    @Test("skips a paused window when following the most constrained limit")
+    func pausedWindowMostConstrained() {
+        #expect(report().headlineBucket(groupName: "Claude", window: nil)?.id == "claude-weekly")
     }
 }
