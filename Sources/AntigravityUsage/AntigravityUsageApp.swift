@@ -4,6 +4,7 @@ import SwiftUI
 struct AntigravityUsageApp: App {
     @State private var settings: AppSettings
     @State private var store: QuotaStore
+    @State private var updater = AppUpdater()
 
     init() {
         let settings = AppSettings()
@@ -13,11 +14,12 @@ struct AntigravityUsageApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            QuotaPanelView(store: store, settings: settings)
+            QuotaPanelView(store: store, settings: settings, updater: updater)
         } label: {
             MenuBarLabel(store: store, settings: settings)
                 // Restarting on interval changes applies a new interval right away, not after the old wait.
                 .task(id: settings.refreshInterval) { await store.poll() }
+                .task { await updater.poll() }
         }
         .menuBarExtraStyle(.window)
 

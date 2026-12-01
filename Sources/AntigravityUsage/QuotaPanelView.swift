@@ -14,6 +14,7 @@ private enum QuotaMotion {
 struct QuotaPanelView: View {
     let store: QuotaStore
     let settings: AppSettings
+    let updater: AppUpdater
 
     @Environment(\.openSettings) private var openSettings
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -108,7 +109,18 @@ struct QuotaPanelView: View {
     }
 
     private var footer: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            if let release = updater.available {
+                // Kept in place while installing, so the row the user clicked does not jump away.
+                MenuRow(updater.isInstalling ? "Installing Update\u{2026}" : "Update to Version \(release.version)", action: updater.install)
+                    .disabled(updater.isInstalling)
+                if let errorMessage = updater.errorMessage {
+                    WarningLabel(errorMessage)
+                        .font(.callout)
+                        .padding(.horizontal, Self.contentPadding - Self.footerPadding)
+                        .padding(.vertical, Self.footerPadding)
+                }
+            }
             MenuRow("About Antigravity Usage", action: AboutPanel.show)
             MenuRow("Antigravity Usage Settings\u{2026}", shortcut: "\u{2318},") {
                 openSettings()
@@ -121,6 +133,11 @@ struct QuotaPanelView: View {
                 .padding(.vertical, Self.footerPadding)
             MenuRow("Quit Antigravity Usage", shortcut: "\u{2318}Q") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
+        }
+        // The error appears after an asynchronous download; VoiceOver users would not otherwise learn about it.
+        .onChange(of: updater.errorMessage) { _, message in
+            guard let message else { return }
+            AccessibilityNotification.Announcement(message).post()
         }
     }
 
@@ -410,6 +427,7 @@ private struct MenuRowBody: View {
 
     @State private var isHovered = false
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.isEnabled) private var isEnabled
 
     /// Meets the 24 pt minimum target.
     private static let minHeight: CGFloat = 24
@@ -421,6 +439,7 @@ private struct MenuRowBody: View {
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
         configuration.label
+            .foregroundStyle(isEnabled ? .primary : .tertiary)
             .padding(.horizontal, Self.horizontalPadding)
             .frame(maxWidth: .infinity, minHeight: Self.minHeight, alignment: .leading)
             .contentShape(shape)
@@ -430,6 +449,7 @@ private struct MenuRowBody: View {
     }
 
     private var highlightOpacity: Double {
+        guard isEnabled else { return 0 }
         if configuration.isPressed { return Self.pressedOpacity }
         return isHovered || isFocused ? Self.highlightOpacity : 0
     }

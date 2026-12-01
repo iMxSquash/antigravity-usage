@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Builds a release binary, wraps it in a menu-bar-only .app bundle (SwiftPM produces no Info.plist)
-# and packs that bundle into a .dmg.
+# and packs that bundle into a .dmg (manual install) and a .zip (in-app updates).
 set -euo pipefail
 
 APP_NAME="Antigravity Usage"
 BUNDLE_ID="dev.elwen.antigravity-usage"
 EXECUTABLE="AntigravityUsage"
-VERSION="${VERSION:-0.2.0}"
+VERSION="${VERSION:-0.3.0}"
 MIN_MACOS="26.0"
 DEVELOPMENT_LANGUAGE="en"
 STRING_CATALOG="Localization/Localizable.xcstrings"
@@ -73,3 +73,10 @@ ln -s /Applications "$STAGING/Applications"
 hdiutil create -volname "$APP_NAME" -srcfolder "$STAGING" -format UDZO -quiet "$DMG"
 rm -rf "$STAGING"
 echo "Built $DMG"
+
+# What the in-app updater downloads: unzipping needs no mounted volume, which macOS restricts.
+ZIP="$OUTPUT_DIR/$EXECUTABLE-$VERSION.zip"
+rm -f "$ZIP"
+# --norsrc: extended attributes would become ._ files in the zip.
+ditto -c -k --norsrc --keepParent "$APP" "$ZIP"
+echo "Built $ZIP"
