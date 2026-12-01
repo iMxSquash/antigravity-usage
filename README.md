@@ -78,11 +78,13 @@ The app lives in the menu bar only, with no Dock icon.
 
 ### Deployment
 
-Each [GitHub release](https://github.com/iMxSquash/antigravity-usage/releases) carries a `AntigravityUsage-x.y.z.dmg`, built by `.github/workflows/release.yml` when the release is published. To build it yourself instead:
+Each [GitHub release](https://github.com/iMxSquash/antigravity-usage/releases) carries a `AntigravityUsage-x.y.z.dmg` (manual install) and a `AntigravityUsage-x.y.z.zip` (in-app updates), built by `.github/workflows/release.yml` when the release is published. To build it yourself instead:
 
-1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`). It writes `build/Antigravity Usage.app` and `build/AntigravityUsage-x.y.z.dmg`.
+1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`). It writes `build/Antigravity Usage.app`, `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`.
 2. Open the DMG and drag the app to `/Applications` (or copy `build/Antigravity Usage.app` there).
 3. Open it, then turn on **Launch at login** in Settings > General if you want it to start with your Mac.
+
+Once installed, the app checks GitHub for a newer release at launch and once a day. When one is out, the panel shows **Update to Version x.y.z**: it downloads the release's zip, checks that it holds this app at that version with an intact signature, replaces the app in place and relaunches it. This needs the app in a folder you can write to, such as `/Applications` when you are an administrator; from a read-only place (the DMG itself, or a quarantined copy macOS runs from a random path) the row opens the release page instead.
 
 > [!NOTE]
 > The DMG is not notarized, so macOS blocks a downloaded copy the first time. Try to open it once, then click **Open Anyway** in System Settings > Privacy & Security, or run `xattr -dr com.apple.quarantine "/Applications/Antigravity Usage.app"`.
@@ -110,7 +112,7 @@ There are no environment variables to configure: settings live in the app's pref
 Click the icon to open the panel. Pick a quota group, read each limit and when it resets, and check your AI credits.
 
 - **Refresh**: the button in the header, or Command-R while the panel is open.
-- **Footer rows**: About, Settings (Command-Comma) and Quit (Command-Q).
+- **Footer rows**: Update to Version x.y.z (only when a newer release is out, see [Deployment](#deployment)), About, Settings (Command-Comma) and Quit (Command-Q).
 
 ### Settings
 
@@ -215,7 +217,7 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 | --- | --- |
 | `swift build` | Debug build of the library and the app. |
 | `swift test` | Runs the unit tests. |
-| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
+| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
 | `swift scripts/make-icon.swift <folder>` | Renders the dark and light 1024 px icon masters into a folder, from the same geometry as the menu bar ring. |
 
 ### Testing
@@ -224,13 +226,14 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 swift test
 ```
 
-50 tests (Swift Testing) cover the `QuotaKit` library:
+56 tests (Swift Testing) cover the `QuotaKit` library:
 
 - **CLILocator**: newest completed T3 install first, override used exclusively, fallback directories, every searched path listed when nothing is found.
 - **CLIRunner**: print-mode arguments, a sandboxed prompt in plan mode that never skips permissions, sign-in detection, non-zero exits, and timeouts even when the CLI ignores SIGTERM.
 - **QuotaDecoder**: live and partial output, disabled buckets, missing values, command failures, malformed JSON, credits, and the most constrained limit.
 - **Headline bucket** and **elapsed fraction**: the limit the menu bar follows for a chosen group and window (with its fallback when that window is paused), and the share of a window's time already elapsed.
 - **QuotaAlertEvaluator**: threshold crossings, the most severe threshold only, resets versus partial recovery, per-group evaluation.
+- **AppRelease**: reading GitHub's latest release, waiting while its zip is not attached yet, rejecting links that are not HTTPS, and comparing versions numerically (0.10.0 is newer than 0.9.0, a non-numeric version never is).
 - **SessionAutoStart**, **ModelCatalog** and **Prompt result**: when auto-start may fire, the cheapest model per group, and reading a prompt's token usage.
 
 ### Demo mode
@@ -281,11 +284,13 @@ iconutil -c icns /tmp/AppIcon.iconset -o Assets/AppIcon.icns
 │   │   ├── QuotaDecoder.swift          Decodes the /quota, /credits and prompt JSON output
 │   │   ├── QuotaModels.swift           Report, group, bucket and credits models
 │   │   ├── QuotaAlerts.swift           Finds threshold and reset alerts between two reports
-│   │   └── SessionAutoStart.swift      Auto-start rule and cheapest-model choice
+│   │   ├── SessionAutoStart.swift      Auto-start rule and cheapest-model choice
+│   │   └── AppRelease.swift            Latest GitHub release and version comparison
 │   └── AntigravityUsage/               The SwiftUI menu bar app
 │       ├── AntigravityUsageApp.swift   App entry: menu bar extra and Settings scene
 │       ├── AppLanguage.swift           Language choice (System, English, Français) and restart
 │       ├── QuotaStore.swift            Quota state, polling and refresh
+│       ├── AppUpdater.swift            Checks for a newer release and installs it in place
 │       ├── DemoData.swift              Sample quota for demo mode
 │       ├── AppSettings.swift           Preferences stored in UserDefaults
 │       ├── SessionAutoStarter.swift    Runs session auto-start and checks its result

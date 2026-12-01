@@ -1,0 +1,21 @@
+{
+  "tag_name": "v0.3.0",
+  "name": "v0.3.0",
+  "html_url": "https://github.com/iMxSquash/antigravity-usage/releases/tag/v0.3.0",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "checksums.txt",
+      "browser_download_url": "https://github.com/iMxSquash/antigravity-usage/releases/download/v0.3.0/checksums.txt"
+    },
+    {
+      "name": "AntigravityUsage-0.3.0.dmg",
+      "browser_download_url": "https://github.com/iMxSquash/antigravity-usage/releases/download/v0.3.0/AntigravityUsage-0.3.0.dmg"
+    },
+    {
+      "name": "AntigravityUsage-0.3.0.zip",
+      "browser_download_url": "https://github.com/iMxSquash/antigravity-usage/releases/download/v0.3.0/AntigravityUsage-0.3.0.zip"
+    }
+  ]
+}

@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ failed (exit %d).": {
+      "comment": "A command-line tool name, then its exit code",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échec de %@ (code de sortie %d)."
+          }
+        }
+      }
+    },
     "%@ limit": {
       "comment": "VoiceOver; quota window named by the CLI",
       "localizations": {
@@ -553,6 +564,17 @@
         }
       }
     },
+    "Could not install the update: %@": {
+      "comment": "A system error message",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’installer la mise à jour : %@"
+          }
+        }
+      }
+    },
     "Could not restart the app: %@": {
       "comment": "A system error message",
       "localizations": {
@@ -642,6 +664,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inspiré de %@ (MIT). Sans lien avec Google. Le logo Antigravity est une marque de Google, utilisée uniquement pour cette version personnelle."
+          }
+        }
+      }
+    },
+    "Installing Update…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation de la mise à jour…"
           }
         }
       }
@@ -1178,6 +1210,16 @@
         }
       }
     },
+    "The downloaded file is not the expected version of the app.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier téléchargé n’est pas la version attendue de l’app."
+          }
+        }
+      }
+    },
     "The last attempt failed.": {
       "localizations": {
         "fr": {
@@ -1225,6 +1267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réponse inattendue de la CLI Antigravity. Son format a peut-être changé."
+          }
+        }
+      }
+    },
+    "Update to Version %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour vers la version %@"
           }
         }
       }
