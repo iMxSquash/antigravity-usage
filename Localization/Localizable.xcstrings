@@ -1240,12 +1240,12 @@
         }
       }
     },
-    "The menu bar follows the most constrained of the chosen limits. The tick on the ring shows how much of that limit's window has elapsed.": {
+    "The menu bar follows the chosen limit only, even while it is paused, or the one with the least quota left with Most constrained. The tick on the ring shows how much of that limit's window has elapsed.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La barre des menus suit la plus contraignante des limites choisies. Le repère sur l’anneau indique la part écoulée de la période de cette limite."
+            "value": "La barre des menus suit uniquement la limite choisie, même en pause, ou celle où il reste le moins de quota avec « La plus contraignante ». Le repère sur l’anneau indique la part écoulée de la période de cette limite."
           }
         }
       }

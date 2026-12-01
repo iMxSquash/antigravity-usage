@@ -101,14 +101,13 @@ extension QuotaBucket {
 
 extension QuotaReport {
     /// The most constrained enabled bucket of `window` (any window when nil), in the group named `groupName`,
-    /// or across all groups when it is nil or missing. Falls back to every window of those groups when the
-    /// chosen one has no active bucket: the CLI pauses the 5-hour window while the weekly limit is reached,
-    /// and that blocked quota must not read as "no data".
+    /// or across all groups when it is nil or missing. A chosen window is never swapped for another: when the
+    /// CLI pauses it (the 5-hour window while the weekly limit is reached), this is nil, "no active limit".
     public func headlineBucket(groupName: String?, window: QuotaWindow?) -> QuotaBucket? {
         let chosenGroup = groupName.flatMap { name in groups.first { $0.name == name } }
         let buckets = (chosenGroup.map { [$0] } ?? groups).flatMap(\.buckets)
         let inWindow = window.map { window in buckets.filter { $0.window == window } } ?? buckets
-        return QuotaBucket.mostConstrained(in: inWindow) ?? QuotaBucket.mostConstrained(in: buckets)
+        return QuotaBucket.mostConstrained(in: inWindow)
     }
 }
 
