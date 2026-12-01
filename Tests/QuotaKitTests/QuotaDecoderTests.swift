@@ -32,7 +32,7 @@ struct QuotaDecoderTests {
         let report = try QuotaDecoder.decodeReport(from: fixture("quota-live"))
         let thirdParty = try #require(report.groups.last)
 
-        #expect(thirdParty.limitingBucket?.id == "3p-weekly")
+        #expect(QuotaBucket.mostConstrained(in: thirdParty.buckets)?.id == "3p-weekly")
     }
 
     @Test("decodes partial fractions, fractional-second dates, missing optionals and unknown fields")
@@ -44,7 +44,7 @@ struct QuotaDecoderTests {
         #expect(fiveHour.remainingPercent == 33)
         #expect(fiveHour.detail.isEmpty)
         #expect(fiveHour.resetTime == Date(timeIntervalSince1970: 1_796_080_530.25))
-        #expect(gemini.limitingBucket?.id == "gemini-5h")
+        #expect(QuotaBucket.mostConstrained(in: gemini.buckets)?.id == "gemini-5h")
 
         let thirdParty = try #require(report.groups.last)
         #expect(thirdParty.detail.isEmpty)
@@ -62,7 +62,7 @@ struct QuotaDecoderTests {
 
         #expect(daily.remainingFraction == nil)
         #expect(daily.remainingPercent == nil)
-        #expect(thirdParty.limitingBucket?.id == "3p-weekly")
+        #expect(QuotaBucket.mostConstrained(in: thirdParty.buckets)?.id == "3p-weekly")
     }
 
     @Test("picks the most constrained bucket across all groups for the headline")
@@ -70,8 +70,8 @@ struct QuotaDecoderTests {
         let partial = try QuotaDecoder.decodeReport(from: fixture("quota-partial"))
         let live = try QuotaDecoder.decodeReport(from: fixture("quota-live"))
 
-        #expect(partial.limitingBucket?.id == "gemini-5h")
-        #expect(live.limitingBucket?.remainingPercent == 0)
+        #expect(QuotaBucket.mostConstrained(in: partial.groups.flatMap(\.buckets))?.id == "gemini-5h")
+        #expect(QuotaBucket.mostConstrained(in: live.groups.flatMap(\.buckets))?.remainingPercent == 0)
     }
 
     @Test("reports a non-success status as a command failure, never as zero quota")

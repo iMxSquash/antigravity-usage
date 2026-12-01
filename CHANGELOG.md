@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+### Added
+
+- Menu bar limit choice: follow the 5-hour session, the weekly limit or the most constrained one, within a group or across all groups. When the 5-hour session is paused because the weekly limit is reached, the menu bar shows the weekly limit.
+- Time elapsed in each window: a vertical marker on the panel bars, and an optional tick on the menu bar ring (Settings > Menu Bar).
+
+### Changed
+
+- "Show used instead of remaining" also applies to the menu bar ring and the panel bars, which now fill with the used share.
+- The menu bar group picker is now labeled "Group", with "All groups" as its default.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -34,5 +46,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Requires macOS 26 or later.
 - The trademark notice now covers publishing the source.
 
-[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/iMxSquash/antigravity-usage/releases/tag/v0.1.0

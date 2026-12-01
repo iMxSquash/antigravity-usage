@@ -30,14 +30,9 @@ final class QuotaStore {
         autoStarter = SessionAutoStarter(settings: settings, notifier: notifier)
     }
 
-    /// The bucket shown in the menu bar: the chosen group's most constrained bucket, or the most
-    /// constrained one across all groups when no group is chosen or the chosen one disappeared.
+    /// The bucket shown in the menu bar, for the group and window chosen in Settings.
     var headlineBucket: QuotaBucket? {
-        guard let report else { return nil }
-        if let name = settings.menuBarGroup, let group = report.groups.first(where: { $0.name == name }) {
-            return group.limitingBucket
-        }
-        return report.limitingBucket
+        report?.headlineBucket(groupName: settings.menuBarGroup, window: settings.menuBarWindow.quotaWindow)
     }
 
     /// Refreshes on the configured interval until the calling task is cancelled. The caller restarts

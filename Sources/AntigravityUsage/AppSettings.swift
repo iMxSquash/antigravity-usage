@@ -10,6 +10,24 @@ enum MenuBarStyle: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+/// Which limit window the menu bar follows.
+enum MenuBarWindow: String, CaseIterable, Identifiable {
+    case mostConstrained
+    case fiveHour
+    case weekly
+
+    var id: String { rawValue }
+
+    /// Nil follows every window.
+    var quotaWindow: QuotaWindow? {
+        switch self {
+        case .mostConstrained: nil
+        case .fiveHour: .fiveHour
+        case .weekly: .weekly
+        }
+    }
+}
+
 /// User preferences, persisted in UserDefaults. Every property writes through on change.
 @MainActor
 @Observable
@@ -23,6 +41,8 @@ final class AppSettings {
     private enum Key {
         static let refreshInterval = "refreshInterval"
         static let menuBarGroup = "menuBarGroup"
+        static let menuBarWindow = "menuBarWindow"
+        static let showsTimeMarkerInMenuBar = "showsTimeMarkerInMenuBar"
         static let panelGroup = "panelGroup"
         static let autoStartGroups = "autoStartGroups"
         static let autoStartLastAttempt = "autoStartLastAttempt"
@@ -47,6 +67,16 @@ final class AppSettings {
     /// Group shown in the menu bar; nil means the most constrained limit across all groups.
     var menuBarGroup: String? {
         didSet { persist(menuBarGroup, forKey: Key.menuBarGroup) }
+    }
+
+    /// Limit window shown in the menu bar, within `menuBarGroup`.
+    var menuBarWindow: MenuBarWindow {
+        didSet { persist(menuBarWindow.rawValue, forKey: Key.menuBarWindow) }
+    }
+
+    /// Mark on the menu bar ring how much of the window's time has elapsed.
+    var showsTimeMarkerInMenuBar: Bool {
+        didSet { persist(showsTimeMarkerInMenuBar, forKey: Key.showsTimeMarkerInMenuBar) }
     }
 
     /// Group shown in the panel; nil or a group missing from the report falls back to the first group.
@@ -74,7 +104,7 @@ final class AppSettings {
         didSet { persist(menuBarStyle.rawValue, forKey: Key.menuBarStyle) }
     }
 
-    /// Show used percent instead of remaining percent.
+    /// Show used percent instead of remaining percent, in the text, the ring and the bars.
     var showsUsedPercent: Bool {
         didSet { persist(showsUsedPercent, forKey: Key.showsUsedPercent) }
     }
@@ -120,6 +150,8 @@ final class AppSettings {
         // (older builds stored any minute from 1 to 30).
         refreshInterval = storedInterval > 0 ? Self.nearestOption(to: storedInterval) : Self.defaultRefreshInterval
         menuBarGroup = defaults.string(forKey: Key.menuBarGroup)
+        menuBarWindow = defaults.string(forKey: Key.menuBarWindow).flatMap(MenuBarWindow.init(rawValue:)) ?? .mostConstrained
+        showsTimeMarkerInMenuBar = defaults.bool(forKey: Key.showsTimeMarkerInMenuBar)
         panelGroup = defaults.string(forKey: Key.panelGroup)
         // Demo mode starts with auto-start off and no saved outcome, so screenshots never show real state.
         let isDemo = DemoData.isEnabled

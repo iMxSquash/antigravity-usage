@@ -191,8 +191,8 @@ private struct BucketRow: View {
                 Spacer()
                 status
             }
-            // Always the remaining share, whatever the percent text shows.
-            QuotaBar(fraction: barFraction, tint: barTint)
+            // The same share as the percent text, remaining or used, so the fill can be compared with the time marker.
+            QuotaBar(fraction: barFraction, tint: barTint, elapsedFraction: bucket.elapsedFraction(at: now))
             .opacity(isInactive ? Self.inactiveBarOpacity : 1)
             .animation(valueAnimation, value: barFraction)
             if let caption {
@@ -246,14 +246,19 @@ private struct BucketRow: View {
         bucket.isDisabled || bucket.clampedFraction == nil
     }
 
-    /// From the rounded-down percent, not the raw fraction: a bar must never show a dot next to "0%".
+    /// From the displayed percent, not the raw fraction: a bar must never show a dot next to "0%".
     private var barFraction: Double {
-        guard !bucket.isDisabled, let percent = bucket.remainingPercent else { return 0 }
+        guard !bucket.isDisabled, let percent = settings.displayedPercent(for: bucket) else { return 0 }
         return Double(percent) / Self.fullPercent
     }
 
+    /// Red at the limit: only visible in used mode, where an exhausted bar is full rather than empty.
     private var barTint: Color {
-        bucket.level == .low ? Theme.barLow : Theme.accent
+        switch bucket.level {
+        case .exhausted: Theme.barExhausted
+        case .low: Theme.barLow
+        case .normal, nil: Theme.accent
+        }
     }
 
     /// A disabled limit explains itself with the CLI's own wording (e.g. paused while the weekly limit is hit).
@@ -287,6 +292,10 @@ private struct BucketRow: View {
         }
         if let resetTime = bucket.resetTime {
             parts.append(ResetFormatting.spoken(for: resetTime, now: now))
+        }
+        if let elapsed = bucket.elapsedFraction(at: now) {
+            let percent = Int((elapsed * Self.fullPercent).rounded())
+            parts.append(String(localized: "\(percent) percent of the window elapsed", comment: "VoiceOver, time elapsed in the quota window"))
         }
         return parts.joined(separator: ", ")
     }
@@ -431,22 +440,48 @@ private struct MenuRowBody: View {
 private struct QuotaBar: View {
     let fraction: Double
     let tint: Color
+    /// Share of the window's time already elapsed, drawn as a vertical marker from left to right; nil hides it.
+    let elapsedFraction: Double?
 
     private static let height: CGFloat = 6
+    private static let markerWidth: CGFloat = 2
+    /// Taller than the bar, so the marker still reads where it sits on the fill of the same weight.
+    private static let markerHeight: CGFloat = 12
+    /// A transparent gap on each side of the marker, so it stands apart from the fill and the track.
+    private static let markerGap: CGFloat = 1
 
     var body: some View {
         Capsule()
             .fill(.quaternary)
-            .overlay(alignment: .leading) {
+            .overlay {
                 GeometryReader { proxy in
                     Capsule()
                         .fill(tint)
                         .frame(width: fillWidth(in: proxy.size.width))
+                    if let elapsedFraction {
+                        let center = CGPoint(x: markerX(elapsedFraction, in: proxy.size.width), y: proxy.size.height / 2)
+                        Capsule()
+                            .frame(width: Self.markerWidth + 2 * Self.markerGap, height: Self.markerHeight)
+                            .position(center)
+                            .blendMode(.destinationOut)
+                        Capsule()
+                            .fill(.primary)
+                            .frame(width: Self.markerWidth, height: Self.markerHeight)
+                            .position(center)
+                    }
                 }
             }
             .frame(height: Self.height)
-            // The row is a single VoiceOver element that already reads the percent.
+            // Limits the marker's gap to the bar instead of cutting through the panel's material.
+            .compositingGroup()
+            // The row is a single VoiceOver element that already reads the percent and the elapsed time.
             .accessibilityHidden(true)
+    }
+
+    /// Kept inside the bar's ends, so the marker never hangs off the track at the start or end of a window.
+    private func markerX(_ fraction: Double, in width: CGFloat) -> CGFloat {
+        let halfWidth = Self.markerWidth / 2
+        return min(max(width * fraction, halfWidth), width - halfWidth)
     }
 
     /// A non-zero share never draws narrower than a round dot, so a tiny remainder stays visible.
