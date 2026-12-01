@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/bundle.sh` also packs the app into a drag-to-install `build/AntigravityUsage-x.y.z.dmg`, and publishing a GitHub release attaches that DMG to it.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
