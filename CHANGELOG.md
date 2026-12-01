@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-01
+
 ### Added
 
 - English and French interface, from one String Catalog (`Localization/Localizable.xcstrings`) compiled into the app by `scripts/bundle.sh`, with plural forms and French typography.
@@ -31,3 +33,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Quota bars are drawn by the app, so an empty or inactive limit shows an empty track instead of a dot.
 - Requires macOS 26 or later.
 - The trademark notice now covers publishing the source.
+
+[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/iMxSquash/antigravity-usage/releases/tag/v0.1.0
