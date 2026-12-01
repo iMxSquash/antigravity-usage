@@ -1,0 +1,64 @@
+name: Bug report
+description: Report something that isn't working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the panel from the menu bar
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "e.g. macOS 26.2"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown in the About panel, or the commit you built from.
+      placeholder: "e.g. 0.1.0 or a1b2c3d"
+    validations:
+      required: true
+  - type: input
+    id: cli-version
+    attributes:
+      label: Antigravity CLI version and location
+      description: The CLI version if you know it, and where it is installed (T3, Homebrew, custom path).
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: |
+        Relevant lines from `~/Library/Caches/dev.elwen.antigravity-usage/cli.log` or the unified log (see Troubleshooting in the README), and screenshots if useful.
+        Remove any account details (email, plan, credits) before posting.
+    validations:
+      required: false

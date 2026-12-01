@@ -1,0 +1,1378 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ limit": {
+      "comment": "VoiceOver; quota window named by the CLI",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limite %@"
+          }
+        }
+      }
+    },
+    "%@ limit: %lld%% remaining.": {
+      "comment": "Notification body; quota window named by the CLI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ limit: %2$lld%% remaining."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite %1$@ : il reste %2$lld %%."
+          }
+        }
+      }
+    },
+    "%@: %lld%% left": {
+      "comment": "Notification title; a quota group",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld%% left"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : il reste %2$lld %%"
+          }
+        }
+      }
+    },
+    "%@: limit reached": {
+      "comment": "Notification title; a quota group",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : limite atteinte"
+          }
+        }
+      }
+    },
+    "%@: limit reset": {
+      "comment": "Notification title; a quota group",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : limite réinitialisée"
+          }
+        }
+      }
+    },
+    "%@: session started": {
+      "comment": "Notification title; a quota group",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : session démarrée"
+          }
+        }
+      }
+    },
+    "%lld h %lld min": {
+      "comment": "Countdown in hours and minutes",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld h %2$lld min"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "comment": "Countdown in minutes",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld minutes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minute"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld minutes"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Toutes les minutes"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Toutes les %lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld percent left": {
+      "comment": "VoiceOver",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il reste %lld pour cent"
+          }
+        }
+      }
+    },
+    "%lld percent used": {
+      "comment": "VoiceOver",
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pour cent utilisé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pour cent utilisés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %%"
+          }
+        }
+      }
+    },
+    "%lld%% left": {
+      "comment": "Alert threshold, in remaining percent",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reste %lld %%"
+          }
+        }
+      }
+    },
+    "%lld%% used": {
+      "comment": "Panel percent when showing used quota",
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld %% utilisé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld %% utilisés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "5-hour limit": {
+      "comment": "VoiceOver",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limite de 5 heures"
+          }
+        }
+      }
+    },
+    "5-hour limit: %lld%% remaining.": {
+      "comment": "Notification body",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite de 5 h : il reste %lld %%."
+          }
+        }
+      }
+    },
+    "A message did not start the 5-hour window, so auto-start cannot help and was turned off.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un message n’a pas lancé la fenêtre de 5 h : le démarrage automatique ne peut pas aider et a été désactivé."
+          }
+        }
+      }
+    },
+    "A new 5-hour session was started automatically.": {
+      "comment": "Notification body",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une nouvelle session de 5 h a démarré automatiquement."
+          }
+        }
+      }
+    },
+    "AI credits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crédits IA"
+          }
+        }
+      }
+    },
+    "About Antigravity Usage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos d’Antigravity Usage"
+          }
+        }
+      }
+    },
+    "After %lld failed attempts in a row, auto-start was turned off.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "After %lld failed attempt, auto-start was turned off."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "After %lld failed attempts in a row, auto-start was turned off."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Après %lld échec, le démarrage automatique a été désactivé."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Après %lld échecs consécutifs, le démarrage automatique a été désactivé."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes"
+          }
+        }
+      }
+    },
+    "Antigravity CLI": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI Antigravity"
+          }
+        }
+      }
+    },
+    "Antigravity CLI not found. Searched:": {
+      "comment": "Followed by one folder path per line",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLI Antigravity introuvable. Emplacements vérifiés :"
+          }
+        }
+      }
+    },
+    "Antigravity Usage Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages d’Antigravity Usage…"
+          }
+        }
+      }
+    },
+    "Antigravity quota, %lld percent left": {
+      "comment": "VoiceOver, menu bar item",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota Antigravity, il reste %lld pour cent"
+          }
+        }
+      }
+    },
+    "Antigravity quota, %lld percent used": {
+      "comment": "VoiceOver, menu bar item",
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Quota Antigravity, %lld pour cent utilisé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Quota Antigravity, %lld pour cent utilisés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Antigravity quota, loading": {
+      "comment": "VoiceOver, menu bar item",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota Antigravity, chargement"
+          }
+        }
+      }
+    },
+    "Antigravity quota, no active limit": {
+      "comment": "VoiceOver, menu bar item",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota Antigravity, aucune limite active"
+          }
+        }
+      }
+    },
+    "Antigravity quota, unavailable": {
+      "comment": "VoiceOver, menu bar item",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota Antigravity, indisponible"
+          }
+        }
+      }
+    },
+    "Auto-detect": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détection automatique"
+          }
+        }
+      }
+    },
+    "Available once the quota has loaded.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible une fois le quota chargé."
+          }
+        }
+      }
+    },
+    "Blue, amber at %lld%% or less left, red at the limit. When off, the icon adapts to the menu bar like system icons.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleu, ambre quand il reste %lld %% ou moins, rouge à la limite. Sans couleurs, l’icône s’adapte à la barre des menus comme les icônes du système."
+          }
+        }
+      }
+    },
+    "Choose": {
+      "comment": "Open panel button",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir"
+          }
+        }
+      }
+    },
+    "Choose the antigravity executable": {
+      "comment": "Open panel message; antigravity is the CLI's file name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir l’exécutable antigravity"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir…"
+          }
+        }
+      }
+    },
+    "Claude Usage Tracker by Hamed Elfayome": {
+      "comment": "About panel link text: a project name and its author",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Usage Tracker de Hamed Elfayome"
+          }
+        }
+      }
+    },
+    "Could not change the login item: %@": {
+      "comment": "A system error message",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de modifier l’ouverture à la connexion : %@"
+          }
+        }
+      }
+    },
+    "Could not restart the app: %@": {
+      "comment": "A system error message",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de redémarrer l’app : %@"
+          }
+        }
+      }
+    },
+    "Could not start the Antigravity CLI: %@": {
+      "comment": "A system error message",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lancer la CLI Antigravity : %@"
+          }
+        }
+      }
+    },
+    "Custom path": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin personnalisé"
+          }
+        }
+      }
+    },
+    "Detected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détectée"
+          }
+        }
+      }
+    },
+    "Each refresh runs the CLI twice, about 2 s each (more when a session auto-start runs). Launch at login works best when the app is in the Applications folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque actualisation lance la CLI deux fois, environ 2 s chacune (davantage lors d’un démarrage automatique de session). L’ouverture à la connexion fonctionne mieux quand l’app se trouve dans le dossier Applications."
+          }
+        }
+      }
+    },
+    "Enable notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer les notifications"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "Inspired by %@ (MIT). Not affiliated with Google. The Antigravity mark is a Google trademark, used for this personal build only.": {
+      "comment": "About panel credits; the argument is the linked project name and author",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspiré de %@ (MIT). Sans lien avec Google. Le logo Antigravity est une marque de Google, utilisée uniquement pour cette version personnelle."
+          }
+        }
+      }
+    },
+    "It will be retried in %lld hours.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It will be retried in %lld hour."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It will be retried in %lld hours."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nouvel essai dans %lld heure."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nouvel essai dans %lld heures."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Language": {
+      "comment": "Settings picker for the interface language",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        }
+      }
+    },
+    "Launch at login": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir à la connexion"
+          }
+        }
+      }
+    },
+    "Limit reached": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite atteinte"
+          }
+        }
+      }
+    },
+    "Loading quota…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement du quota…"
+          }
+        }
+      }
+    },
+    "Menu Bar": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre des menus"
+          }
+        }
+      }
+    },
+    "Menu bar icon": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icône de la barre des menus"
+          }
+        }
+      }
+    },
+    "Model group": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe de modèles"
+          }
+        }
+      }
+    },
+    "Most constrained limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite la plus contraignante"
+          }
+        }
+      }
+    },
+    "No data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune donnée"
+          }
+        }
+      }
+    },
+    "No limits reported": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune limite signalée"
+          }
+        }
+      }
+    },
+    "No low-cost model of this group was found, so auto-start was turned off.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun modèle économique n’a été trouvé pour ce groupe : le démarrage automatique a été désactivé."
+          }
+        }
+      }
+    },
+    "No quota summary is available for this account.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résumé du quota n’est disponible pour ce compte."
+          }
+        }
+      }
+    },
+    "Not active": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactive"
+          }
+        }
+      }
+    },
+    "Not found": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introuvable"
+          }
+        }
+      }
+    },
+    "Not signed in. Run \"antigravity\" in a terminal once to sign in.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connecté. Pour se connecter, lancer une fois « antigravity » dans un terminal."
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Notifications are blocked for Antigravity Usage.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les notifications sont bloquées pour Antigravity Usage."
+          }
+        }
+      }
+    },
+    "Off by default. macOS asks for permission first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivées par défaut. macOS demande d’abord l’autorisation."
+          }
+        }
+      }
+    },
+    "Open Login Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages Système"
+          }
+        }
+      }
+    },
+    "Open Notification Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages des notifications"
+          }
+        }
+      }
+    },
+    "Percent only": {
+      "comment": "VoiceOver, menu bar style",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourcentage seul"
+          }
+        }
+      }
+    },
+    "Prompt sent with %@. Waiting for the 5-hour window to show a reset time.": {
+      "comment": "A model name",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message envoyé avec %@. En attente de l’heure de réinitialisation de la fenêtre de 5 h."
+          }
+        }
+      }
+    },
+    "Quit Antigravity Usage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Antigravity Usage"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        }
+      }
+    },
+    "Refresh every": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualisation"
+          }
+        }
+      }
+    },
+    "Refreshing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualisation en cours"
+          }
+        }
+      }
+    },
+    "Resets %@ %@.": {
+      "comment": "Notification body; a weekday, then a time",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resets %1$@ %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialisation %1$@ à %2$@."
+          }
+        }
+      }
+    },
+    "Restart Now": {
+      "comment": "Button that relaunches the app to apply a new language",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer maintenant"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        }
+      }
+    },
+    "Ring": {
+      "comment": "Menu bar style: progress ring only",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anneau"
+          }
+        }
+      }
+    },
+    "Ring and %": {
+      "comment": "Menu bar style: progress ring and percent",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anneau et %"
+          }
+        }
+      }
+    },
+    "Ring and percent": {
+      "comment": "VoiceOver, menu bar style",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anneau et pourcentage"
+          }
+        }
+      }
+    },
+    "Ring only": {
+      "comment": "VoiceOver, menu bar style",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anneau seul"
+          }
+        }
+      }
+    },
+    "Session (5 h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session (5 h)"
+          }
+        }
+      }
+    },
+    "Session auto-start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage automatique des sessions"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
+        }
+      }
+    },
+    "Show sets the limit the menu bar follows.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Afficher » choisit la limite suivie dans la barre des menus."
+          }
+        }
+      }
+    },
+    "Show used instead of remaining": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le pourcentage utilisé plutôt que restant"
+          }
+        }
+      }
+    },
+    "Started a session on %@ with %@.": {
+      "comment": "A date and time, then a model name",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started a session on %1$@ with %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session démarrée le %1$@ avec %2$@."
+          }
+        }
+      }
+    },
+    "Status colors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleurs d’état"
+          }
+        }
+      }
+    },
+    "Style": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style"
+          }
+        }
+      }
+    },
+    "System (%@)": {
+      "comment": "Language option that follows macOS; the language it resolves to",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système (%@)"
+          }
+        }
+      }
+    },
+    "The Antigravity CLI did not answer in time.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI Antigravity n’a pas répondu à temps."
+          }
+        }
+      }
+    },
+    "The Antigravity CLI failed (exit %d). %@": {
+      "comment": "An exit code, then the CLI's own message",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Antigravity CLI failed (exit %1$d). %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI Antigravity a échoué (code de sortie %1$d). %2$@"
+          }
+        }
+      }
+    },
+    "The Antigravity CLI stopped unexpectedly (signal %d).": {
+      "comment": "A Unix signal number",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La CLI Antigravity s’est arrêtée de façon inattendue (signal %d)."
+          }
+        }
+      }
+    },
+    "The app reads your quota from this tool. When a custom path is set, only that path is used.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app lit le quota avec cet outil. Si un chemin personnalisé est défini, seul ce chemin est utilisé."
+          }
+        }
+      }
+    },
+    "The last attempt failed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dernière tentative a échoué."
+          }
+        }
+      }
+    },
+    "The last attempt reached no model.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dernière tentative n’a atteint aucun modèle."
+          }
+        }
+      }
+    },
+    "The new language applies after the app restarts.": {
+      "comment": "Shown in General settings when the chosen language differs from the running one",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La nouvelle langue s’applique après le redémarrage de l’app."
+          }
+        }
+      }
+    },
+    "Unexpected output from the Antigravity CLI. It may have changed format.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponse inattendue de la CLI Antigravity. Son format a peut-être changé."
+          }
+        }
+      }
+    },
+    "Upgrade": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à niveau"
+          }
+        }
+      }
+    },
+    "Use auto-detect": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser la détection automatique"
+          }
+        }
+      }
+    },
+    "Weekly": {
+      "comment": "Weekly quota limit",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hebdomadaire"
+          }
+        }
+      }
+    },
+    "Weekly limit: %lld%% remaining.": {
+      "comment": "Notification body",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite hebdomadaire : il reste %lld %%."
+          }
+        }
+      }
+    },
+    "When a group's 5-hour window is idle, send a one-word prompt with its cheapest model so the window starts counting while you are away. Each start uses a little quota. It is designed never to run once the weekly limit is reached, so it does not draw on AI credits.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand la fenêtre de 5 h d’un groupe est inactive, le démarrage automatique envoie un message d’un seul mot avec le modèle le moins cher du groupe, afin que le décompte commence sans attendre la prochaine utilisation. Chaque démarrage consomme un peu de quota. Il est conçu pour ne jamais se lancer une fois la limite hebdomadaire atteinte, afin de ne pas puiser dans les crédits IA."
+          }
+        }
+      }
+    },
+    "When a limit resets": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand une limite se réinitialise"
+          }
+        }
+      }
+    },
+    "When remaining quota reaches a level, or a limit resets.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand le quota restant atteint un seuil, ou qu’une limite se réinitialise."
+          }
+        }
+      }
+    },
+    "Your %@ limit is available again.": {
+      "comment": "Notification body; quota window named by the CLI",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite %@ est de nouveau disponible."
+          }
+        }
+      }
+    },
+    "Your 5-hour limit is available again.": {
+      "comment": "Notification body",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite de 5 h est de nouveau disponible."
+          }
+        }
+      }
+    },
+    "Your weekly limit is available again.": {
+      "comment": "Notification body",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite hebdomadaire est de nouveau disponible."
+          }
+        }
+      }
+    },
+    "limit reached": {
+      "comment": "VoiceOver, quota limit state",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limite atteinte"
+          }
+        }
+      }
+    },
+    "macOS needs your approval in System Settings before the app can open at login.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ouverture à la connexion doit d’abord être autorisée dans Réglages Système."
+          }
+        }
+      }
+    },
+    "no data": {
+      "comment": "VoiceOver, quota limit state",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune donnée"
+          }
+        }
+      }
+    },
+    "not active": {
+      "comment": "VoiceOver, quota limit state",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inactive"
+          }
+        }
+      }
+    },
+    "resets %@ %@": {
+      "comment": "Quota caption, lowercase; a weekday, then a time",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "resets %1$@ %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "réinitialisation %1$@ à %2$@"
+          }
+        }
+      }
+    },
+    "resets in %@": {
+      "comment": "Quota caption, lowercase; a countdown",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "réinitialisation dans %@"
+          }
+        }
+      }
+    },
+    "resetting now": {
+      "comment": "Quota caption, lowercase",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "réinitialisation en cours"
+          }
+        }
+      }
+    },
+    "weekly limit": {
+      "comment": "VoiceOver",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "limite hebdomadaire"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
