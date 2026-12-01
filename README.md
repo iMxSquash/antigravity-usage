@@ -78,14 +78,17 @@ The app lives in the menu bar only, with no Dock icon.
 
 ### Deployment
 
-There is no store or notarized release: the app is built and installed locally.
+Each [GitHub release](https://github.com/iMxSquash/antigravity-usage/releases) carries a `AntigravityUsage-x.y.z.dmg`, built by `.github/workflows/release.yml` when the release is published. To build it yourself instead:
 
-1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`).
-2. Copy `build/Antigravity Usage.app` to `/Applications`.
+1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`). It writes `build/Antigravity Usage.app` and `build/AntigravityUsage-x.y.z.dmg`.
+2. Open the DMG and drag the app to `/Applications` (or copy `build/Antigravity Usage.app` there).
 3. Open it, then turn on **Launch at login** in Settings > General if you want it to start with your Mac.
 
+> [!NOTE]
+> The DMG is not notarized, so macOS blocks a downloaded copy the first time. Try to open it once, then click **Open Anyway** in System Settings > Privacy & Security, or run `xattr -dr com.apple.quarantine "/Applications/Antigravity Usage.app"`.
+
 > [!IMPORTANT]
-> The bundle has an ad-hoc signature and runs on the Mac that built it. This project is not affiliated with or endorsed by Google: Antigravity and the Antigravity mark (used in the menu bar icon, app icon, `Assets/`, `docs/` images, `Sources/AntigravityUsage/AntigravityMark.swift` and `scripts/make-icon.swift`) are trademarks of Google, are not covered by the MIT license, and must be replaced by anyone distributing a build (see [Acknowledgements and trademarks](#acknowledgements-and-trademarks)).
+> The bundle has an ad-hoc signature only (no Developer ID). This project is not affiliated with or endorsed by Google: Antigravity and the Antigravity mark (used in the menu bar icon, app icon, `Assets/`, `docs/` images, `Sources/AntigravityUsage/AntigravityMark.swift` and `scripts/make-icon.swift`) are trademarks of Google, are not covered by the MIT license, and must be replaced by anyone distributing a build (see [Acknowledgements and trademarks](#acknowledgements-and-trademarks)).
 
 There are no environment variables to configure: settings live in the app's preferences (`dev.elwen.antigravity-usage`).
 
@@ -212,7 +215,7 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 | --- | --- |
 | `swift build` | Debug build of the library and the app. |
 | `swift test` | Runs the unit tests. |
-| `./scripts/bundle.sh` | Builds a release binary and wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
+| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
 | `swift scripts/make-icon.swift <folder>` | Renders the dark and light 1024 px icon masters into a folder, from the same geometry as the menu bar ring. |
 
 ### Testing

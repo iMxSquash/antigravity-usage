@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds a release binary and wraps it in a menu-bar-only .app bundle (SwiftPM produces no Info.plist).
+# Builds a release binary, wraps it in a menu-bar-only .app bundle (SwiftPM produces no Info.plist)
+# and packs that bundle into a .dmg.
 set -euo pipefail
 
 APP_NAME="Antigravity Usage"
@@ -58,6 +59,17 @@ $LOCALIZATIONS_XML
 </plist>
 PLIST
 
-# Ad-hoc signature: enough to run locally, not for distribution.
+# Ad-hoc signature: enough to run locally; a downloaded copy needs a Gatekeeper override.
 codesign --force --sign - "$APP"
 echo "Built $APP"
+
+# Drag-to-install disk image: the app next to an /Applications shortcut.
+DMG="$OUTPUT_DIR/$EXECUTABLE-$VERSION.dmg"
+STAGING="$OUTPUT_DIR/dmg"
+rm -rf "$STAGING" "$DMG"
+mkdir -p "$STAGING"
+cp -R "$APP" "$STAGING/"
+ln -s /Applications "$STAGING/Applications"
+hdiutil create -volname "$APP_NAME" -srcfolder "$STAGING" -format UDZO -quiet "$DMG"
+rm -rf "$STAGING"
+echo "Built $DMG"
