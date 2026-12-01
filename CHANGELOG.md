@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Fixed
+
+- The menu bar follows only the limit chosen in Settings > Menu Bar. When the 5-hour session is paused because the weekly limit is reached, it now shows "no active limit" (empty ring, no percent) instead of switching to the weekly limit. "Most constrained" is unchanged.
+
 ## [1.0.0] - 2026-12-01
 
 ### Changed
@@ -60,7 +66,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Requires macOS 26 or later.
 - The trademark notice now covers publishing the source.
 
-[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/iMxSquash/antigravity-usage/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.1.0...v0.2.0
