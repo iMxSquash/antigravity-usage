@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
 ### Added
 
 - `scripts/bundle.sh` also packs the app into a drag-to-install `build/AntigravityUsage-x.y.z.dmg`, and publishing a GitHub release attaches that DMG to it.
@@ -51,6 +53,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Requires macOS 26 or later.
 - The trademark notice now covers publishing the source.
 
-[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/iMxSquash/antigravity-usage/releases/tag/v0.1.0

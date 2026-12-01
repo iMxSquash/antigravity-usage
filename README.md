@@ -80,7 +80,7 @@ The app lives in the menu bar only, with no Dock icon.
 
 Each [GitHub release](https://github.com/iMxSquash/antigravity-usage/releases) carries a `AntigravityUsage-x.y.z.dmg` (manual install) and a `AntigravityUsage-x.y.z.zip` (in-app updates), built by `.github/workflows/release.yml` when the release is published. To build it yourself instead:
 
-1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`). It writes `build/Antigravity Usage.app`, `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`.
+1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.3.0`). It writes `build/Antigravity Usage.app`, `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`.
 2. Open the DMG and drag the app to `/Applications` (or copy `build/Antigravity Usage.app` there).
 3. Open it, then turn on **Launch at login** in Settings > General if you want it to start with your Mac.
 
@@ -217,7 +217,7 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 | --- | --- |
 | `swift build` | Debug build of the library and the app. |
 | `swift test` | Runs the unit tests. |
-| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
+| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.3.0` (override with `VERSION=x.y.z`). |
 | `swift scripts/make-icon.swift <folder>` | Renders the dark and light 1024 px icon masters into a folder, from the same geometry as the menu bar ring. |
 
 ### Testing
