@@ -28,15 +28,21 @@ struct MenuBarSettingsView: View {
             }
 
             Section {
-                Picker("Show", selection: $settings.menuBarGroup) {
-                    Text("Most constrained limit").tag(String?.none)
+                Picker("Group", selection: $settings.menuBarGroup) {
+                    Text("All groups").tag(String?.none)
                     ForEach(groupNames, id: \.self) { name in
                         Text(name).tag(Optional(name))
                     }
                 }
+                Picker("Limit", selection: $settings.menuBarWindow) {
+                    ForEach(MenuBarWindow.allCases) { window in
+                        Text(window.title).tag(window)
+                    }
+                }
                 Toggle("Show used instead of remaining", isOn: $settings.showsUsedPercent)
+                Toggle("Show elapsed time on the ring", isOn: $settings.showsTimeMarkerInMenuBar)
             } footer: {
-                Text("Show sets the limit the menu bar follows.")
+                Text("The menu bar follows the most constrained of the chosen limits. The tick on the ring shows how much of that limit's window has elapsed.")
             }
 
             Section {
@@ -123,6 +129,16 @@ private extension MenuBarStyle {
         case .iconAndPercent: String(localized: "Ring and percent", comment: "VoiceOver, menu bar style")
         case .iconOnly: String(localized: "Ring only", comment: "VoiceOver, menu bar style")
         case .percentOnly: String(localized: "Percent only", comment: "VoiceOver, menu bar style")
+        }
+    }
+}
+
+private extension MenuBarWindow {
+    var title: String {
+        switch self {
+        case .mostConstrained: String(localized: "Most constrained", comment: "Menu bar limit: the window with the least quota left")
+        case .fiveHour: String(localized: "Session (5 h)")
+        case .weekly: String(localized: "Weekly", comment: "Weekly quota limit")
         }
     }
 }

@@ -36,8 +36,8 @@ Antigravity Usage is a native macOS menu bar app that shows how much of your Ant
 
 ## Features
 
-- **Menu bar ring**: the arc is the remaining share of the most constrained limit, or of a group you choose. A dashed ring means the limit is reached.
-- **Panel per quota group**: a Gemini / Claude & GPT switch (the groups reported by the CLI, the selection is remembered), Session (5 h) and Weekly bars with their reset times, and remaining AI credits with an Upgrade link when they run out.
+- **Menu bar ring**: the arc is the remaining (or used) share of the most constrained limit, or of the group and window (5-hour session or weekly) you choose. A dashed ring means the limit is reached. An optional tick shows how much of the window's time has elapsed.
+- **Panel per quota group**: a Gemini / Claude & GPT switch (the groups reported by the CLI, the selection is remembered), Session (5 h) and Weekly bars with their reset times and a marker for the time elapsed in each window, and remaining AI credits with an Upgrade link when they run out.
 - **Honest states**: a limit that does not currently apply reads "Not active" with the reason given by the CLI, and errors offer a retry while keeping the last known data visible.
 - **Settings window**: refresh interval, launch at login, menu bar style with live previews, used or remaining percent, optional status colors, custom CLI path.
 - **Notifications** (off by default) when remaining quota reaches 25%, 10% or the limit, and when a limit fully resets.
@@ -80,7 +80,7 @@ The app lives in the menu bar only, with no Dock icon.
 
 There is no store or notarized release: the app is built and installed locally.
 
-1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.1.0`).
+1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.2.0`).
 2. Copy `build/Antigravity Usage.app` to `/Applications`.
 3. Open it, then turn on **Launch at login** in Settings > General if you want it to start with your Mac.
 
@@ -131,7 +131,7 @@ Click the icon to open the panel. Pick a quota group, read each limit and when i
 </table>
 
 - **General**: language (System, English or Français), refresh interval (1, 2, 5, 10, 15 or 30 minutes, 5 by default), launch at login, session auto-start per group, and the Antigravity CLI path (detected, or a custom one).
-- **Menu Bar**: icon style, which limit to follow (the most constrained one, or a group), used instead of remaining, status colors.
+- **Menu Bar**: icon style, which limit to follow (a group or all of them, and the 5-hour session, the weekly limit or the most constrained one), used instead of remaining (text, ring and bars), elapsed time tick on the ring, status colors.
 - **Notifications**: off by default. When turned on, macOS asks for permission, then each alert (25% left, 10% left, limit reached, limit resets) can be turned off on its own. Alerts compare two consecutive reports, so launching the app never notifies.
 
 ### About
@@ -212,7 +212,7 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 | --- | --- |
 | `swift build` | Debug build of the library and the app. |
 | `swift test` | Runs the unit tests. |
-| `./scripts/bundle.sh` | Builds a release binary and wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.1.0` (override with `VERSION=x.y.z`). |
+| `./scripts/bundle.sh` | Builds a release binary and wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.2.0` (override with `VERSION=x.y.z`). |
 | `swift scripts/make-icon.swift <folder>` | Renders the dark and light 1024 px icon masters into a folder, from the same geometry as the menu bar ring. |
 
 ### Testing
@@ -221,11 +221,12 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 swift test
 ```
 
-41 tests (Swift Testing) cover the `QuotaKit` library:
+50 tests (Swift Testing) cover the `QuotaKit` library:
 
 - **CLILocator**: newest completed T3 install first, override used exclusively, fallback directories, every searched path listed when nothing is found.
 - **CLIRunner**: print-mode arguments, a sandboxed prompt in plan mode that never skips permissions, sign-in detection, non-zero exits, and timeouts even when the CLI ignores SIGTERM.
 - **QuotaDecoder**: live and partial output, disabled buckets, missing values, command failures, malformed JSON, credits, and the most constrained limit.
+- **Headline bucket** and **elapsed fraction**: the limit the menu bar follows for a chosen group and window (with its fallback when that window is paused), and the share of a window's time already elapsed.
 - **QuotaAlertEvaluator**: threshold crossings, the most severe threshold only, resets versus partial recovery, per-group evaluation.
 - **SessionAutoStart**, **ModelCatalog** and **Prompt result**: when auto-start may fire, the cheapest model per group, and reading a prompt's token usage.
 

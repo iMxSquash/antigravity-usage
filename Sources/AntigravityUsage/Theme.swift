@@ -12,6 +12,9 @@ enum Theme {
     /// Bar fill at a low level. System orange is about 1.5:1 on a light track; this amber keeps 3:1.
     static var barLow: Color { Color(nsColor: adaptive("barLow", light: 0x8A6500, dark: 0xFF9F0A)) }
 
+    /// Bar fill at the limit (used mode only), the ring's exhausted red, which keeps 3:1 on the track.
+    static var barExhausted: Color { Color(nsColor: statusExhaustedNS) }
+
     // MARK: Menu bar ring
 
     /// AppKit colors, because the menu bar ring must be drawn as a non-template NSImage to keep its color.

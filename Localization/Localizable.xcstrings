@@ -158,6 +158,29 @@
         }
       }
     },
+    "%lld percent of the window elapsed": {
+      "comment": "VoiceOver, time elapsed in the quota window",
+      "localizations": {
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pour cent de la période écoulé"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pour cent de la période écoulés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld percent used": {
       "comment": "VoiceOver",
       "localizations": {
@@ -334,6 +357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alertes"
+          }
+        }
+      }
+    },
+    "All groups": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les groupes"
           }
         }
       }
@@ -592,6 +625,16 @@
         }
       }
     },
+    "Group": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe"
+          }
+        }
+      }
+    },
     "Inspired by %@ (MIT). Not affiliated with Google. The Antigravity mark is a Google trademark, used for this personal build only.": {
       "comment": "About panel credits; the argument is the linked project name and author",
       "localizations": {
@@ -664,6 +707,16 @@
         }
       }
     },
+    "Limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite"
+          }
+        }
+      }
+    },
     "Limit reached": {
       "localizations": {
         "fr": {
@@ -714,12 +767,13 @@
         }
       }
     },
-    "Most constrained limit": {
+    "Most constrained": {
+      "comment": "Menu bar limit: the window with the least quota left",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limite la plus contraignante"
+            "value": "La plus contraignante"
           }
         }
       }
@@ -1008,22 +1062,12 @@
         }
       }
     },
-    "Show": {
+    "Show elapsed time on the ring": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher"
-          }
-        }
-      }
-    },
-    "Show sets the limit the menu bar follows.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "« Afficher » choisit la limite suivie dans la barre des menus."
+            "value": "Afficher le temps écoulé sur l’anneau"
           }
         }
       }
@@ -1033,7 +1077,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher le pourcentage utilisé plutôt que restant"
+            "value": "Afficher la part utilisée plutôt que restante"
           }
         }
       }
@@ -1150,6 +1194,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La dernière tentative n’a atteint aucun modèle."
+          }
+        }
+      }
+    },
+    "The menu bar follows the most constrained of the chosen limits. The tick on the ring shows how much of that limit's window has elapsed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barre des menus suit la plus contraignante des limites choisies. Le repère sur l’anneau indique la part écoulée de la période de cette limite."
           }
         }
       }

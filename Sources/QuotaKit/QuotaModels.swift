@@ -13,6 +13,18 @@ public enum QuotaWindow: Equatable, Sendable {
         default: self = .other(rawValue)
         }
     }
+
+    /// Length of one window, when known: the CLI does not report it, and other windows have no fixed length.
+    public var duration: TimeInterval? {
+        switch self {
+        case .fiveHour: 5 * Self.secondsPerHour
+        case .weekly: 7 * Self.secondsPerDay
+        case .other: nil
+        }
+    }
+
+    private static let secondsPerHour: TimeInterval = 3_600
+    private static let secondsPerDay: TimeInterval = 86_400
 }
 
 public struct QuotaBucket: Equatable, Sendable, Identifiable {
@@ -55,6 +67,14 @@ public struct QuotaBucket: Equatable, Sendable, Identifiable {
     public var remainingPercent: Int? {
         clampedFraction.map { Int(($0 * 100).rounded(.down)) }
     }
+
+    /// Share of the current window already elapsed at `now`, from 0 to 1, derived from the reset time.
+    /// Nil when the bucket is disabled, has no reset time or its window has no known length.
+    public func elapsedFraction(at now: Date) -> Double? {
+        guard !isDisabled, let resetTime, let duration = window.duration else { return nil }
+        let timeLeft = resetTime.timeIntervalSince(now)
+        return min(max(1 - timeLeft / duration, 0), 1)
+    }
 }
 
 public struct QuotaGroup: Equatable, Sendable, Identifiable {
@@ -68,11 +88,6 @@ public struct QuotaGroup: Equatable, Sendable, Identifiable {
         self.detail = detail
         self.buckets = buckets
     }
-
-    /// The enabled bucket with the least quota left: the one that will block usage first.
-    public var limitingBucket: QuotaBucket? {
-        QuotaBucket.mostConstrained(in: buckets)
-    }
 }
 
 extension QuotaBucket {
@@ -85,9 +100,15 @@ extension QuotaBucket {
 }
 
 extension QuotaReport {
-    /// The most constrained enabled bucket across all groups.
-    public var limitingBucket: QuotaBucket? {
-        QuotaBucket.mostConstrained(in: groups.compactMap(\.limitingBucket))
+    /// The most constrained enabled bucket of `window` (any window when nil), in the group named `groupName`,
+    /// or across all groups when it is nil or missing. Falls back to every window of those groups when the
+    /// chosen one has no active bucket: the CLI pauses the 5-hour window while the weekly limit is reached,
+    /// and that blocked quota must not read as "no data".
+    public func headlineBucket(groupName: String?, window: QuotaWindow?) -> QuotaBucket? {
+        let chosenGroup = groupName.flatMap { name in groups.first { $0.name == name } }
+        let buckets = (chosenGroup.map { [$0] } ?? groups).flatMap(\.buckets)
+        let inWindow = window.map { window in buckets.filter { $0.window == window } } ?? buckets
+        return QuotaBucket.mostConstrained(in: inWindow) ?? QuotaBucket.mostConstrained(in: buckets)
     }
 }
 
