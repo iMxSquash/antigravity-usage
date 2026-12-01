@@ -60,7 +60,21 @@ Antigravity Usage is a native macOS menu bar app that shows how much of your Ant
 - To build: Xcode 27 or later, with a Swift 6.2 or later toolchain (`swift-tools-version: 6.2`).
 - The Antigravity CLI, installed and signed in (run `antigravity` once in a terminal to sign in).
 
-### Installation
+### Install from the DMG
+
+1. Download `AntigravityUsage-x.y.z.dmg` from the [latest release](https://github.com/iMxSquash/antigravity-usage/releases/latest).
+2. Open the DMG and drag **Antigravity Usage** to `/Applications`.
+3. Open the app once. macOS blocks it because it is not notarized (no Apple Developer ID): close the warning, go to **System Settings > Privacy & Security**, scroll to Security and click **Open Anyway** next to "Antigravity Usage was blocked", then confirm with your password or Touch ID.
+
+   Or remove the quarantine flag from a terminal, then open the app normally:
+
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/Antigravity Usage.app"
+   ```
+
+You only need to do this once: in-app updates keep working afterwards.
+
+### Build from source
 
 ```sh
 git clone https://github.com/iMxSquash/antigravity-usage.git
@@ -80,14 +94,14 @@ The app lives in the menu bar only, with no Dock icon.
 
 Each [GitHub release](https://github.com/iMxSquash/antigravity-usage/releases) carries a `AntigravityUsage-x.y.z.dmg` (manual install) and a `AntigravityUsage-x.y.z.zip` (in-app updates), built by `.github/workflows/release.yml` when the release is published. To build it yourself instead:
 
-1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `0.3.0`). It writes `build/Antigravity Usage.app`, `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`.
+1. Run `./scripts/bundle.sh` (set `VERSION=x.y.z` to override the default `1.0.0`). It writes `build/Antigravity Usage.app`, `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`.
 2. Open the DMG and drag the app to `/Applications` (or copy `build/Antigravity Usage.app` there).
 3. Open it, then turn on **Launch at login** in Settings > General if you want it to start with your Mac.
 
 Once installed, the app checks GitHub for a newer release at launch and once a day. When one is out, the panel shows **Update to Version x.y.z**: it downloads the release's zip, checks that it holds this app at that version with an intact signature, replaces the app in place and relaunches it. This needs the app in a folder you can write to, such as `/Applications` when you are an administrator; from a read-only place (the DMG itself, or a quarantined copy macOS runs from a random path) the row opens the release page instead.
 
 > [!NOTE]
-> The DMG is not notarized, so macOS blocks a downloaded copy the first time. Try to open it once, then click **Open Anyway** in System Settings > Privacy & Security, or run `xattr -dr com.apple.quarantine "/Applications/Antigravity Usage.app"`.
+> The DMG is not notarized, so macOS blocks a downloaded copy the first time: see [Install from the DMG](#install-from-the-dmg) to open it anyway.
 
 > [!IMPORTANT]
 > The bundle has an ad-hoc signature only (no Developer ID). This project is not affiliated with or endorsed by Google: Antigravity and the Antigravity mark (used in the menu bar icon, app icon, `Assets/`, `docs/` images, `Sources/AntigravityUsage/AntigravityMark.swift` and `scripts/make-icon.swift`) are trademarks of Google, are not covered by the MIT license, and must be replaced by anyone distributing a build (see [Acknowledgements and trademarks](#acknowledgements-and-trademarks)).
@@ -217,7 +231,7 @@ xcrun xcstringstool sync Localization/Localizable.xcstrings --stringsdata /tmp/s
 | --- | --- |
 | `swift build` | Debug build of the library and the app. |
 | `swift test` | Runs the unit tests. |
-| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `0.3.0` (override with `VERSION=x.y.z`). |
+| `./scripts/bundle.sh` | Builds a release binary, wraps it in an ad-hoc signed, menu-bar-only `build/Antigravity Usage.app` and packs it into `build/AntigravityUsage-x.y.z.dmg` and `build/AntigravityUsage-x.y.z.zip`, with `Assets/AppIcon.icns` as its icon and the compiled String Catalog (`en.lproj`, `fr.lproj`). The version defaults to `1.0.0` (override with `VERSION=x.y.z`). |
 | `swift scripts/make-icon.swift <folder>` | Renders the dark and light 1024 px icon masters into a folder, from the same geometry as the menu bar ring. |
 
 ### Testing
