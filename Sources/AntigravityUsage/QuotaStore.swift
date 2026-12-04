@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Observation
 import OSLog
 import QuotaKit
@@ -9,6 +9,8 @@ import QuotaKit
 final class QuotaStore {
     /// Opening the panel refreshes only when data is older than this, since each CLI call takes ~2 s.
     private static let staleAfter: TimeInterval = 60
+    /// Time for Wi-Fi to reconnect after a wake before the CLI may need the network to renew its token.
+    private static let wakeGrace: TimeInterval = 30
     private static let logger = Logger(subsystem: "dev.elwen.antigravity-usage", category: "QuotaStore")
 
     private(set) var report: QuotaReport?
@@ -22,12 +24,39 @@ final class QuotaStore {
     @ObservationIgnored private let autoStarter: SessionAutoStarter
     /// Set when a refresh is requested while one runs (e.g. a new CLI path), so it is not dropped.
     @ObservationIgnored private var needsAnotherRefresh = false
+    /// A CLI that cannot renew its token silently falls back to opening a sign-in page in the browser.
+    /// That happens in a dark wake (Power Nap, lid closed: timers fire, the network is down) and right after
+    /// a wake, so background polling pauses from sleep until shortly after a full wake.
+    @ObservationIgnored private var backgroundPollingResumesAt = Date.distantPast
+    /// Set when the CLI asked for a sign-in: polling again would open one more browser page per interval.
+    /// Only an explicit refresh (Retry, a new CLI path) runs the CLI again until one succeeds.
+    @ObservationIgnored private var isSignInRequired = false
 
     init(settings: AppSettings) {
         self.settings = settings
         let notifier = QuotaNotifier()
         self.notifier = notifier
         autoStarter = SessionAutoStarter(settings: settings, notifier: notifier)
+        observeSleep()
+    }
+
+    private func observeSleep() {
+        let center = NSWorkspace.shared.notificationCenter
+        center.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.backgroundPollingResumesAt = .distantFuture }
+        }
+        // Not posted for a dark wake, so polling stays paused until the user is back.
+        center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.backgroundPollingResumesAt = Date().addingTimeInterval(Self.wakeGrace)
+                // The poll loop resumed on wake, saw the pause and went back to sleep for a whole interval.
+                Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(Self.wakeGrace))
+                    guard let self, Date() >= self.backgroundPollingResumesAt else { return }
+                    await self.refreshIfStale()
+                }
+            }
+        }
     }
 
     /// The bucket shown in the menu bar, for the group and window chosen in Settings.
@@ -39,12 +68,15 @@ final class QuotaStore {
     /// this task when the interval changes; refreshIfStale avoids a redundant CLI run on each restart.
     func poll() async {
         while !Task.isCancelled {
-            await refreshIfStale()
+            if Date() >= backgroundPollingResumesAt {
+                await refreshIfStale()
+            }
             try? await Task.sleep(for: .seconds(settings.refreshInterval))
         }
     }
 
     func refreshIfStale() async {
+        if isSignInRequired { return }
         if let lastUpdated, Date().timeIntervalSince(lastUpdated) < Self.staleAfter { return }
         await refresh()
     }
@@ -80,10 +112,13 @@ final class QuotaStore {
             report = newReport
             lastUpdated = Date()
             errorMessage = nil
+            isSignInRequired = false
             await refreshCredits(using: runner)
+            guard !isSignInRequired else { return }
             // Last, because a prompt can take over a minute and the quota and credits should show first.
             report = await autoStarter.startSessionsIfNeeded(in: newReport, using: runner)
         } catch {
+            isSignInRequired = error as? CLIRunError == .authenticationRequired
             errorMessage = Self.describe(error)
         }
     }
@@ -111,6 +146,10 @@ final class QuotaStore {
             credits = try QuotaDecoder.decodeCredits(from: creditsData)
         } catch {
             credits = nil
+            if error as? CLIRunError == .authenticationRequired {
+                isSignInRequired = true
+                errorMessage = Self.describe(error)
+            }
             Self.logger.error("Credits refresh failed: \(String(describing: error), privacy: .public)")
         }
     }
