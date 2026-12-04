@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-04
+
+### Fixed
+
+- The app no longer opens Antigravity sign-in pages in the browser while the Mac sleeps, or again and again after a sign-in error. It used to refresh during Power Nap wakes (lid closed, no network), when the CLI cannot renew its token and falls back to a browser sign-in. Automatic refreshes now pause from sleep until 30 seconds after a full wake, and stop after a "Not signed in" error until you click Retry or Refresh.
+
 ## [1.1.0] - 2026-12-01
 
 ### Fixed
@@ -66,7 +72,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Requires macOS 26 or later.
 - The trademark notice now covers publishing the source.
 
-[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/iMxSquash/antigravity-usage/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/iMxSquash/antigravity-usage/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/iMxSquash/antigravity-usage/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/iMxSquash/antigravity-usage/compare/v0.2.0...v0.3.0
