@@ -1,0 +1,16 @@
+{
+  "base": "main",
+  "checks": [
+    { "name": "build", "run": "swift build" },
+    { "name": "unit", "run": "./scripts/test-coverage.sh" },
+    { "name": "bundle", "run": "./scripts/bundle.sh" }
+  ],
+  "coverage": { "reports": ["build/coverage/lcov.info"], "failUnder": 90 },
+  "duplication": {
+    "paths": ["Sources", "scripts"],
+    "minTokens": 50,
+    "ignore": ["**/.build/**", "**/build/**"]
+  },
+  "semgrep": { "configs": ["p/default"] },
+  "dependencies": { "ignore": [] }
+}
