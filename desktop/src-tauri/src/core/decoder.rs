@@ -90,9 +90,11 @@ fn make_bucket(bucket: BucketPayload) -> Result<QuotaBucket, DecodeError> {
 
 fn parse_reset_time(raw: String) -> Result<OffsetDateTime, DecodeError> {
     OffsetDateTime::parse(&raw, &Rfc3339)
-        .map(|date| date.to_offset(UtcOffset::UTC))
-        .map_err(|error| DecodeError::Malformed {
-            detail: format!("Invalid RFC 3339 date {raw:?}: {error}"),
+        .ok()
+        // `to_offset` would panic on a date that leaves the supported range once in UTC.
+        .and_then(|date| date.checked_to_offset(UtcOffset::UTC))
+        .ok_or_else(|| DecodeError::Malformed {
+            detail: format!("Invalid RFC 3339 date: {raw}"),
         })
 }
 
@@ -146,20 +148,15 @@ struct CreditsPayload {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{fixtures::fixture, models::QuotaWindow};
+    use super::super::{
+        fixtures::{all_buckets, fixture},
+        models::QuotaWindow,
+    };
     use super::*;
     use serde_json::json;
 
     fn report(name: &str) -> QuotaReport {
         decode_report(&fixture(name)).unwrap()
-    }
-
-    fn all_buckets(report: QuotaReport) -> Vec<QuotaBucket> {
-        report
-            .groups
-            .into_iter()
-            .flat_map(|group| group.buckets)
-            .collect()
     }
 
     fn most_constrained_id(buckets: &[QuotaBucket]) -> Option<&str> {
@@ -233,8 +230,8 @@ mod tests {
 
     #[test]
     fn report_limiting_bucket_spans_groups() {
-        let partial = all_buckets(report("quota-partial.json"));
-        let live = all_buckets(report("quota-live.json"));
+        let partial = all_buckets(&report("quota-partial.json"));
+        let live = all_buckets(&report("quota-live.json"));
         assert_eq!(most_constrained_id(&partial), Some("gemini-5h"));
         let limiting = QuotaBucket::most_constrained(&live).unwrap();
         assert_eq!(limiting.remaining_percent(), Some(0));
@@ -327,6 +324,15 @@ mod tests {
             let credits = decode_credits(data.to_string().as_bytes()).unwrap();
             assert_eq!(credits.upgrade_url.as_deref(), expected);
         }
+    }
+
+    #[test]
+    fn rejects_a_date_out_of_range_in_utc() {
+        let date = "9999-12-31T23:59:59-01:00".to_string();
+        assert!(matches!(
+            parse_reset_time(date),
+            Err(DecodeError::Malformed { .. })
+        ));
     }
 
     #[test]

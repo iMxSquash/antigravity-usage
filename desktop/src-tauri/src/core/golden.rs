@@ -7,7 +7,7 @@ use serde::{de::DeserializeOwned, Deserialize};
 
 use super::{
     decoder::{decode_credits, decode_report},
-    fixtures::fixture,
+    fixtures::{all_buckets, fixture},
     models::{Credits, QuotaBucket, QuotaGroup, QuotaReport, QuotaWindow},
 };
 
@@ -50,11 +50,6 @@ struct GoldenCredits {
 
 impl From<&QuotaReport> for Golden {
     fn from(report: &QuotaReport) -> Self {
-        let buckets: Vec<_> = report
-            .groups
-            .iter()
-            .flat_map(|group| group.buckets.clone())
-            .collect();
         let group_names = std::iter::once(None)
             .chain(report.groups.iter().map(|group| Some(group.name.as_str())));
         let mut headline = BTreeMap::new();
@@ -73,7 +68,7 @@ impl From<&QuotaReport> for Golden {
         Self {
             summary: report.summary.clone(),
             groups: report.groups.iter().map(GoldenGroup::from).collect(),
-            most_constrained: QuotaBucket::most_constrained(&buckets)
+            most_constrained: QuotaBucket::most_constrained(&all_buckets(report))
                 .map(|bucket| bucket.id.clone()),
             headline,
         }
