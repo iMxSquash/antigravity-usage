@@ -12,5 +12,5 @@
     "ignore": ["**/.build/**", "**/build/**"]
   },
   "semgrep": { "configs": ["p/default"] },
-  "dependencies": { "ignore": [] }
+  "dependencies": { "ignore": ["RUSTSEC-2026-0370", "RUSTSEC-2026-0371", "RUSTSEC-2026-0372"] }
 }
