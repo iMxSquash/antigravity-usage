@@ -1,0 +1,69 @@
+{
+  "summary": "Shared limits.",
+  "groups": [
+    {
+      "name": "Gemini Models",
+      "detail": "Models within this group: Gemini 4 Neon",
+      "buckets": [
+        {
+          "id": "gemini-weekly",
+          "name": "Weekly Limit Remaining",
+          "detail": "Refreshes in 4 days.",
+          "window": "weekly",
+          "remainingFraction": 0.62,
+          "remainingPercent": 62,
+          "resetTime": 1796457600,
+          "isDisabled": false
+        },
+        {
+          "id": "gemini-5h",
+          "name": "Five Hour Limit Remaining",
+          "detail": "",
+          "window": "5h",
+          "remainingFraction": 0.3375,
+          "remainingPercent": 33,
+          "resetTime": 1796080530.25,
+          "isDisabled": false
+        }
+      ]
+    },
+    {
+      "name": "Claude and GPT models",
+      "detail": "",
+      "buckets": [
+        {
+          "id": "3p-weekly",
+          "name": "Weekly Limit Remaining",
+          "detail": "",
+          "window": "weekly",
+          "remainingFraction": 0.999,
+          "remainingPercent": 99,
+          "resetTime": 1796558400,
+          "isDisabled": false
+        },
+        {
+          "id": "3p-daily",
+          "name": "Daily Limit Remaining",
+          "detail": "",
+          "window": "daily",
+          "remainingFraction": null,
+          "remainingPercent": null,
+          "resetTime": null,
+          "isDisabled": false
+        }
+      ]
+    }
+  ],
+  "mostConstrained": "gemini-5h",
+  "headline": {
+    "*|*": "gemini-5h",
+    "*|weekly": "gemini-weekly",
+    "*|5h": "gemini-5h",
+    "Gemini Models|*": "gemini-5h",
+    "Gemini Models|weekly": "gemini-weekly",
+    "Gemini Models|5h": "gemini-5h",
+    "Claude and GPT models|*": "3p-weekly",
+    "Claude and GPT models|weekly": "3p-weekly",
+    "Claude and GPT models|5h": null
+  }
+}

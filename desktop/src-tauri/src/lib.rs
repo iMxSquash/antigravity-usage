@@ -1,4 +1,4 @@
-mod core;
+pub mod core;
 // Linux trays send no click events, so only Windows needs it.
 #[cfg(any(windows, test))]
 mod panel_toggle;
