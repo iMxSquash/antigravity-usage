@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # The Swift package has no third-party dependencies: only the workflow actions need updates.
+  # The Swift package has no third-party dependencies: only the workflow actions and desktop/ need updates.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -9,3 +9,21 @@ updates:
       github-actions:
         patterns:
           - "*"
+  - package-ecosystem: "npm"
+    directory: "/desktop"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "cargo"
+    directory: "/desktop/src-tauri"
+    schedule:
+      interval: "weekly"
+    groups:
+      cargo-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
