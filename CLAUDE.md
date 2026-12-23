@@ -15,9 +15,9 @@ The owner's general conventions live in the parent `CLAUDE.md` (`~/Documents/Per
 ## Current state
 
 - The macOS app is published: latest release `v1.1.1` (2026-12-04).
-- A Windows and Linux port (Tauri v2 and Svelte 5, in `desktop/`) is planned in issues #7 to #20. `desktop/` does not exist yet.
+- A Windows and Linux port (Tauri v2 and Svelte 5, in `desktop/`) is tracked in issues #7 to #20. The app scaffold is in place (#8); its conventions are in [desktop/CLAUDE.md](desktop/CLAUDE.md).
 - #7 is a manual check of the CLI on Windows and Linux, done by the owner. Its comments override the defaults written in the other issues: read them before starting any desktop issue.
-- Next step: #7, then the scaffold (#8).
+- Next step: #7, and the Rust port of the quota models and decoder (#9).
 - Open points:
   - #7 has no results yet, and session auto-start on desktop (#20) is blocked until it does.
   - The updater signing key and its secrets must be created by the owner before #18.
