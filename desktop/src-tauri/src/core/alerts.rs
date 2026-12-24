@@ -310,6 +310,14 @@ mod tests {
     // Rust only.
 
     #[test]
+    fn staying_exactly_at_a_threshold_does_not_alert_again() {
+        for fraction in [0.25, 0.0] {
+            let report = report(fraction, WEEK_START);
+            assert_eq!(alerts(Some(&report), &report, &default_policy()), []);
+        }
+    }
+
+    #[test]
     fn full_quota_without_a_later_reset_time_is_not_a_reset() {
         let previous = report(0.5, WEEK_START);
         assert_eq!(
