@@ -1,4 +1,5 @@
-//! Sample quota shown instead of the user's real data, for screenshots and demos. Port of `DemoData.swift`.
+//! Sample quota shown instead of the user's real data, for screenshots and demos. Port of `DemoData.swift`,
+//! except the bucket names, which are the ones the CLI reports.
 
 use time::{Duration, OffsetDateTime};
 
@@ -84,7 +85,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn report_matches_the_macos_demo_data() {
+    fn report_matches_the_specified_demo_data() {
         let report = serde_json::to_value(report(OffsetDateTime::UNIX_EPOCH)).unwrap();
         let bucket = |id, name, window, remaining, reset_time| {
             json!({

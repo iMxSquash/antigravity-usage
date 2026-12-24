@@ -1,6 +1,10 @@
 //! User settings, saved as JSON. Port of `AppSettings.swift`.
 
-use std::{fs, io, path::PathBuf};
+use std::{
+    fs,
+    io::{self, Write},
+    path::PathBuf,
+};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -178,7 +182,11 @@ impl SettingsFile {
             fs::create_dir_all(directory)?;
         }
         let temporary = self.path.with_extension("json.tmp");
-        fs::write(&temporary, serde_json::to_vec_pretty(settings)?)?;
+        let mut file = fs::File::create(&temporary)?;
+        file.write_all(&serde_json::to_vec_pretty(settings)?)?;
+        // Without it, a power cut could keep the rename but lose the contents.
+        file.sync_all()?;
+        drop(file);
         fs::rename(&temporary, &self.path)
     }
 }

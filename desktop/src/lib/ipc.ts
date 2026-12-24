@@ -98,6 +98,7 @@ export const getSnapshot = () => invoke<Snapshot>('get_snapshot')
 /** Resolves at once when a refresh is already running; that one then starts over. */
 export const refresh = () => invoke<void>('refresh')
 export const refreshIfStale = () => invoke<void>('refresh_if_stale')
+/** Keep rendering from `onSnapshot`: a newer event may arrive before this result. */
 export const updateSettings = (patch: Partial<Settings>) => invoke<Snapshot>('update_settings', { patch })
 export const detectedCliPath = () => invoke<string | null>('detected_cli_path')
 export const showSettings = (tab?: SettingsTab) => invoke<void>('show_settings', { tab })

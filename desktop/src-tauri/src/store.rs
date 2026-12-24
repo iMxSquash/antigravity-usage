@@ -273,7 +273,10 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 }
 
 fn is_stale(last_updated: Option<OffsetDateTime>, now: OffsetDateTime) -> bool {
-    last_updated.map_or(true, |updated| now - updated >= STALE_AFTER)
+    // A date in the future means the clock went back: waiting to reach it could take hours.
+    last_updated.map_or(true, |updated| {
+        !(Duration::ZERO..STALE_AFTER).contains(&(now - updated))
+    })
 }
 
 /// The runner blocks its thread, so it must stay off the async workers.
@@ -457,6 +460,7 @@ mod tests {
         assert!(is_stale(None, now));
         assert!(!is_stale(Some(now), now + Duration::seconds(59)));
         assert!(is_stale(Some(now), now + Duration::seconds(60)));
+        assert!(is_stale(Some(now), now - Duration::hours(1)));
     }
 
     #[test]
@@ -570,6 +574,23 @@ mod tests {
         assert!(fixture.store.update_settings(rejected).is_err());
         assert_eq!(fixture.store.snapshot().settings, snapshot.settings);
         assert_eq!(lock(&fixture.events).len(), 1);
+    }
+
+    #[test]
+    fn only_a_new_refresh_interval_wakes_the_poll_loop() {
+        let fixture = Fixture::new(false);
+        let wakes_after = |patch: Value| {
+            fixture.store.update_settings(patch).unwrap();
+            block_on(async {
+                let wait = std::time::Duration::from_millis(10);
+                tokio::time::timeout(wait, fixture.store.interval_changed.notified())
+                    .await
+                    .is_ok()
+            })
+        };
+        assert!(!wakes_after(json!({"showsUsedPercent": true})));
+        assert!(wakes_after(json!({"refreshInterval": 60})));
+        assert!(!wakes_after(json!({"refreshInterval": 60})));
     }
 
     #[test]

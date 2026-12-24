@@ -1,5 +1,5 @@
 //! Commands the windows call through `src/lib/ipc.ts`.
-//! Those marked `async` touch the disk or the CLI, so they must not run on the main thread.
+//! Those marked `async` touch the disk or the CLI, or wait for one that does, so they must not run on the main thread.
 
 use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager, State};
@@ -8,7 +8,7 @@ use crate::{focus, snapshot::Snapshot, store::Store, PANEL, SETTINGS};
 
 const SETTINGS_TAB_EVENT: &str = "settings-tab";
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn get_snapshot(store: State<'_, Store>) -> Snapshot {
     store.snapshot()
 }
@@ -42,6 +42,8 @@ pub fn show_settings(app: AppHandle, tab: Option<String>) {
         return;
     };
     let _ = settings.show();
+    // Windows does not focus a minimized window.
+    let _ = settings.unminimize();
     focus(settings);
     if let Some(tab) = tab {
         let _ = app.emit(SETTINGS_TAB_EVENT, tab);
