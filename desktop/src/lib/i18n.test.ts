@@ -63,6 +63,7 @@ describe('t', () => {
 
   it('fills positional specifiers', () => {
     expect(t('%@: %lld%% left', 'Gemini', 25)).toBe('Gemini: 25% left')
+    expect(t('Unlisted %2$@ %1$lld', 1, 'a')).toBe('Unlisted a 1')
     setLanguage('fr')
     expect(t('%@: %lld%% left', 'Gemini', 25)).toBe('Gemini\u00a0: il reste 25\u00a0%')
   })

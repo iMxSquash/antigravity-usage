@@ -1,7 +1,8 @@
 import rawCatalog from '../../../Localization/Localizable.xcstrings?raw'
 import desktopStrings from './desktop-strings.json'
+import type { Settings } from './ipc'
 
-type Language = 'en' | 'fr'
+type Language = NonNullable<Settings['languageCode']>
 
 interface StringUnit {
   stringUnit: { value: string }
