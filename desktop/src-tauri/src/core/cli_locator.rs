@@ -113,6 +113,16 @@ impl CliLocator {
     }
 }
 
+/// The path with the home directory shown as `~`, the form `candidate_paths` accepts back.
+pub fn abbreviate_home(path: &Path, home: &Path) -> String {
+    match path.strip_prefix(home) {
+        Ok(rest) if !home.as_os_str().is_empty() => Path::new("~").join(rest),
+        _ => path.to_path_buf(),
+    }
+    .to_string_lossy()
+    .into_owned()
+}
+
 /// Lists a directory; one that cannot be read counts as empty.
 fn subpaths(directory: &Path) -> Vec<PathBuf> {
     fs::read_dir(directory)
@@ -334,5 +344,19 @@ mod tests {
             .collect();
 
         assert_eq!(locator.locate(), Err(CliNotFound { searched_paths }));
+    }
+
+    #[test]
+    fn abbreviates_only_paths_inside_home() {
+        let home = Path::new("/home/me");
+        let inside = Path::new("~").join("bin").join("antigravity");
+        assert_eq!(
+            abbreviate_home(Path::new("/home/me/bin/antigravity"), home),
+            inside.to_string_lossy()
+        );
+        assert_eq!(
+            abbreviate_home(Path::new("/home/meg/antigravity"), home),
+            "/home/meg/antigravity"
+        );
     }
 }

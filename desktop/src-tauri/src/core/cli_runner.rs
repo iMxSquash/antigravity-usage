@@ -245,12 +245,8 @@ mod tests {
 
     use tempfile::TempDir;
 
-    use super::super::fixtures::write_executable;
+    use super::super::fixtures::{script_lock, write_executable};
     use super::*;
-
-    /// On Linux, a script cannot run while a process forked by another test still holds it open for
-    /// writing, so these tests run one at a time.
-    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
 
     /// A throwaway script that stands in for the Antigravity CLI.
     struct FakeCli {
@@ -261,7 +257,7 @@ mod tests {
 
     impl FakeCli {
         fn new(script: &str) -> Self {
-            let guard = ONE_AT_A_TIME.lock().unwrap_or_else(PoisonError::into_inner);
+            let guard = script_lock();
             let directory = TempDir::new().unwrap();
             #[cfg(unix)]
             let (name, contents) = ("antigravity", format!("#!/bin/sh\n{script}\n"));
