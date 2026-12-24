@@ -4,7 +4,7 @@ pub mod cli_locator;
 pub mod cli_runner;
 pub mod decoder;
 #[cfg(test)]
-mod fixtures;
+pub(crate) mod fixtures;
 #[cfg(test)]
 mod golden;
 pub mod level;

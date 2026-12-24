@@ -1,4 +1,5 @@
 use std::path::Path;
+use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use super::models::{QuotaBucket, QuotaReport, QuotaWindow};
 
@@ -30,6 +31,13 @@ pub fn all_buckets(report: &QuotaReport) -> Vec<QuotaBucket> {
         .iter()
         .flat_map(|group| group.buckets.clone())
         .collect()
+}
+
+/// On Linux, a script cannot run while a process forked by another test still holds it open for
+/// writing, so tests that run scripts hold this lock to go one at a time.
+pub fn script_lock() -> MutexGuard<'static, ()> {
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+    ONE_AT_A_TIME.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 /// Writes a file the system accepts to run, creating its parent folders.
