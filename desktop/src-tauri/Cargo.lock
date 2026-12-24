@@ -36,11 +36,13 @@ dependencies = [
 name = "antigravity-usage-desktop"
 version = "0.0.0"
 dependencies = [
+ "libc",
  "serde",
  "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-single-instance",
+ "tempfile",
  "time",
 ]
 
