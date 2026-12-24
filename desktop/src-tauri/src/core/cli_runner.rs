@@ -175,8 +175,10 @@ fn kill_tree(child: &mut Child) {
     });
     if !exited {
         signal_group(libc::SIGKILL);
-        let _ = child.wait();
     }
+    // Reaps the CLI if the loop missed its exit; the kill keeps `wait` from blocking if it left its group.
+    let _ = child.kill();
+    let _ = child.wait();
 }
 
 /// No graceful step: Windows has no SIGTERM, and a console-less process cannot be asked to close.
@@ -319,6 +321,18 @@ mod tests {
         let cli = FakeCli::new(&format!(
             "echo Authentication required. Please visit the URL to log in: >&2\n{exit}"
         ));
+
+        assert_eq!(
+            cli.runner.run_slash("/quota"),
+            Err(CliError::AuthenticationRequired)
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn auth_prompt_wins_over_timeout() {
+        let mut cli = FakeCli::new("echo Authentication required >&2; sleep 30");
+        cli.runner.timeout = Duration::from_secs(1);
 
         assert_eq!(
             cli.runner.run_slash("/quota"),
