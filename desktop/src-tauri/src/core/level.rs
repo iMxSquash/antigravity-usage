@@ -63,20 +63,8 @@ impl QuotaGroup {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::core::models::QuotaWindow;
+    use crate::core::fixtures::weekly_bucket;
     use serde_json::json;
-
-    fn bucket(remaining_fraction: Option<f64>) -> QuotaBucket {
-        QuotaBucket {
-            id: "gemini-weekly".into(),
-            name: String::new(),
-            detail: String::new(),
-            window: QuotaWindow::Weekly,
-            remaining_fraction,
-            reset_time: None,
-            is_disabled: false,
-        }
-    }
 
     #[test]
     fn level_from_remaining_percent() {
@@ -93,18 +81,27 @@ mod tests {
 
     #[test]
     fn bucket_level() {
-        assert_eq!(bucket(Some(0.009)).level(), Some(QuotaLevel::Exhausted));
-        assert_eq!(bucket(Some(0.209)).level(), Some(QuotaLevel::Low));
-        assert_eq!(bucket(Some(0.62)).level(), Some(QuotaLevel::Normal));
-        assert_eq!(bucket(None).level(), None);
+        assert_eq!(
+            weekly_bucket(Some(0.009)).level(),
+            Some(QuotaLevel::Exhausted)
+        );
+        assert_eq!(weekly_bucket(Some(0.209)).level(), Some(QuotaLevel::Low));
+        assert_eq!(weekly_bucket(Some(0.62)).level(), Some(QuotaLevel::Normal));
+        assert_eq!(weekly_bucket(None).level(), None);
     }
 
     #[test]
     fn displays_remaining_or_used_percent() {
-        assert_eq!(displayed_percent(&bucket(Some(0.62)), false), Some(62));
-        assert_eq!(displayed_percent(&bucket(Some(0.62)), true), Some(38));
-        assert_eq!(displayed_percent(&bucket(None), false), None);
-        assert_eq!(displayed_percent(&bucket(None), true), None);
+        assert_eq!(
+            displayed_percent(&weekly_bucket(Some(0.62)), false),
+            Some(62)
+        );
+        assert_eq!(
+            displayed_percent(&weekly_bucket(Some(0.62)), true),
+            Some(38)
+        );
+        assert_eq!(displayed_percent(&weekly_bucket(None), false), None);
+        assert_eq!(displayed_percent(&weekly_bucket(None), true), None);
     }
 
     #[test]

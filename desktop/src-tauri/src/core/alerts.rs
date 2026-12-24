@@ -118,7 +118,10 @@ fn key(group: &QuotaGroup, bucket: &QuotaBucket) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::core::{decoder::decode_report, fixtures::fixture, models::QuotaWindow};
+    use crate::core::{
+        decoder::decode_report,
+        fixtures::{fixture, weekly_bucket},
+    };
     use serde_json::json;
     use time::OffsetDateTime;
 
@@ -139,13 +142,8 @@ mod tests {
 
     fn bucket(remaining_fraction: Option<f64>, reset_time: i64) -> QuotaBucket {
         QuotaBucket {
-            id: "gemini-weekly".into(),
-            name: "Weekly Limit Remaining".into(),
-            detail: String::new(),
-            window: QuotaWindow::Weekly,
-            remaining_fraction,
             reset_time: Some(OffsetDateTime::from_unix_timestamp(reset_time).unwrap()),
-            is_disabled: false,
+            ..weekly_bucket(remaining_fraction)
         }
     }
 
@@ -333,6 +331,39 @@ mod tests {
             alerts(Some(&previous), &report(1.0, NEXT_WEEK), &default_policy()),
             []
         );
+    }
+
+    #[test]
+    fn unknown_reset_time_is_not_a_reset() {
+        let unknown = |fraction| report_of(GROUP_NAME, vec![weekly_bucket(Some(fraction))]);
+        for (previous, current) in [
+            (unknown(0.5), report(1.0, NEXT_WEEK)),
+            (report(0.5, WEEK_START), unknown(1.0)),
+        ] {
+            assert_eq!(alerts(Some(&previous), &current, &default_policy()), []);
+        }
+    }
+
+    #[test]
+    fn alerts_follow_the_order_of_the_current_report() {
+        let ids = ["c", "a", "d", "b"];
+        let report = |fraction| {
+            let buckets = ids.map(|id| QuotaBucket {
+                id: id.into(),
+                ..bucket(Some(fraction), WEEK_START)
+            });
+            report_of(GROUP_NAME, buckets.into())
+        };
+        let alerts = alerts(Some(&report(0.5)), &report(0.2), &default_policy());
+        let alerted: Vec<&str> = alerts
+            .iter()
+            .map(|alert| match alert {
+                QuotaAlert::ThresholdCrossed { bucket, .. } | QuotaAlert::Reset { bucket, .. } => {
+                    bucket.id.as_str()
+                }
+            })
+            .collect();
+        assert_eq!(alerted, ids);
     }
 
     #[test]
