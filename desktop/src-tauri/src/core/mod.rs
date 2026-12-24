@@ -1,4 +1,5 @@
 //! Platform-independent port of the Swift QuotaKit. Never import tauri here.
+pub mod alerts;
 pub mod cli_locator;
 pub mod cli_runner;
 pub mod decoder;
@@ -6,4 +7,5 @@ pub mod decoder;
 mod fixtures;
 #[cfg(test)]
 mod golden;
+pub mod level;
 pub mod models;
