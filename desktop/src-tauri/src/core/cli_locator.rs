@@ -349,10 +349,10 @@ mod tests {
     #[test]
     fn abbreviates_only_paths_inside_home() {
         let home = Path::new("/home/me");
-        let inside = Path::new("~").join("bin").join("antigravity");
+        let shortened = abbreviate_home(&home.join("antigravity"), home);
         assert_eq!(
-            abbreviate_home(Path::new("/home/me/bin/antigravity"), home),
-            inside.to_string_lossy()
+            shortened,
+            Path::new("~").join("antigravity").to_string_lossy()
         );
         assert_eq!(
             abbreviate_home(Path::new("/home/meg/antigravity"), home),
